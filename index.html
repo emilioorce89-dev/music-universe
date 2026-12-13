@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Music Universe: tu música local y descubrimiento musical gratuito.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Music Universe</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Music Universe inicio">
+        <span class="brand-mark">♫</span><span>music<span class="brand-accent">universe</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="home">⌂ <span>Inicio</span></button>
+        <button class="nav-item" data-view="search">⌕ <span>Buscar música</span></button>
+        <button class="nav-item" data-view="library">▤ <span>Tu biblioteca</span></button>
+      </nav>
+      <div class="side-section">
+        <div class="side-heading">TU MÚSICA</div>
+        <button class="nav-item" data-view="favorites">♡ <span>Favoritos</span></button>
+        <button class="nav-item" data-view="playlists">☷ <span>Playlists</span></button>
+        <button class="nav-item" data-view="history">◷ <span>Escuchado recientemente</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="local-badge"><span class="pulse"></span> Biblioteca en tu dispositivo</div>
+        <button class="nav-item" data-view="settings">⚙ <span>Configuración</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">♫</span> Music Universe</div>
+        <div class="top-actions">
+          <span class="status-pill"><span class="status-dot"></span> Gratis · Sin suscripción</span>
+          <button class="icon-button" id="themeToggle" title="Cambiar tema" aria-label="Cambiar tema">☼</button>
+        </div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <footer class="player" id="player">
+    <div class="now-playing">
+      <div class="cover small-cover" id="playerCover">♫</div>
+      <div class="track-meta"><strong id="playerTitle">Elegí una canción</strong><span id="playerArtist">Tu música te espera</span></div>
+      <button class="tiny-action" id="playerLike" title="Agregar a favoritos">♡</button>
+    </div>
+    <div class="player-center">
+      <div class="controls">
+        <button class="control subtle" id="shuffleBtn" title="Aleatorio">⤨</button>
+        <button class="control" id="prevBtn" title="Anterior">Ⅱ◀</button>
+        <button class="play-button" id="playBtn" title="Reproducir">▶</button>
+        <button class="control" id="nextBtn" title="Siguiente">▶Ⅱ</button>
+        <button class="control subtle" id="repeatBtn" title="Repetir">↻</button>
+      </div>
+      <div class="timeline">
+        <span id="currentTime">0:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" aria-label="Progreso de reproducción">
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+    <div class="player-extra">
+      <button class="control subtle" id="queueBtn" title="Cola de reproducción">☷</button>
+      <span class="volume-icon">◖</span>
+      <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volumen">
+    </div>
+  </footer>
+
+  <input type="file" id="filePicker" accept="audio/*" multiple hidden>
+  <audio id="audio" preload="metadata"></audio>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
